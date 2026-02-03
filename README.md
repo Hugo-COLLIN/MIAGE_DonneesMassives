@@ -19,10 +19,10 @@ ls data/server_web.log
 1. Charger les données dans HDFS :
 ```sh
 # Copier le fichier dans le conteneur namenode
-docker cp data/server_web.log tpavanc-namenode-1:/tmp/
+docker cp data/server_web.log dm-namenode-1:/tmp/
 
 # Entrer dans le conteneur
-docker exec -it tpavanc-namenode-1 bash
+docker exec -it dm-namenode-1 bash
 
 # Créer un répertoire dans HDFS
 hdfs dfs -mkdir -p /data/logs
@@ -67,9 +67,9 @@ exit
 3. Vérifier les résultats
 ```sh
 # Voir les résultats dans HDFS
-docker exec -it tpavanc-namenode-1 bash
+docker exec -it dm-namenode-1 bash
 
-hdfs dfs -cat /output/top_products/part-00000
+hdfs dfs -cat /output/top_products_*/part-00000
 # 4,307092
 # 9,306513
 # ...
@@ -79,7 +79,8 @@ exit
 
 ### PARTIE 3 : Analyse STREAM - Détection des erreurs en temps réel
 
-1. `docker compose restart data-generator`
+0. `docker compose restart data-generator`
+1. `docker logs -f data-generator`
 2. Dans un nouveau terminal (laissez le premier terminal avec docker logs -f ouvert pour voir les logs) :
 ```sh
 # Entrer dans spark-master
@@ -94,12 +95,12 @@ cd /opt/spark
 
 3. Vérification :
 ```sh
-docker exec -it tpavanc-namenode-1 hdfs dfs -ls /output/ 
+docker exec -it dm-namenode-1 hdfs dfs -ls /output/ 
 # Found 2 items
 # drwxr-xr-x   - root supergroup          0 2026-02-02 20:38 /output/top_products
 # drwxr-xr-x   - root supergroup          0 2026-02-02 21:45 /output/top_products_20260202_214526
 
-docker exec -it tpavanc-namenode-1 hdfs dfs -cat /output/top_products_*/part-00000
+docker exec -it dm-namenode-1 hdfs dfs -cat /output/top_products_*/part-00000
 # 4,307092
 # 9,306513
 # 5,306219

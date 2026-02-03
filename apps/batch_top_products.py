@@ -57,7 +57,7 @@ for product_id, count in product_counts:
 print("="*60 + "\n")
 
 timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-output_path = f"hdfs://tpavanc-namenode-1:9000/output/top_products_{timestamp}"
+output_path = f"hdfs://dm-namenode-1:9000/output/top_products_{timestamp}"
 
 
 # Sauvegarder les résultats dans HDFS
