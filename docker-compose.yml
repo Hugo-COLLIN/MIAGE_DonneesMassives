@@ -101,21 +101,5 @@ services:
     networks:
       - hadoop-spark-network
 
-  data-generator:
-    image: python:3.9-slim
-    container_name: data-generator
-    working_dir: /app
-    volumes:
-      - ./apps:/app
-    command: python -u data_generator.py
-    ports:
-      - "9998:9998"
-    depends_on:
-      - spark-master
-    networks:
-      - hadoop-spark-network
-
 networks:
   hadoop-spark-network:
-    name: hadoop-spark-network
-    driver: bridge
